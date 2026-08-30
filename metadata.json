@@ -1,0 +1,6 @@
+{
+  "name": "AI Powered Smart Agriculture System",
+  "description": "AI Powered Smart Agriculture System with AI Agronomist for crop disease diagnosis, photo analysis, irrigation automation, seasonal mandi spot prices, and predictive analytics.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

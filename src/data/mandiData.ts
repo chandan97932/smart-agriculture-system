@@ -1,0 +1,561 @@
+import { CropSeason, FarmLocation, SeasonalCropMarketItem } from '../types';
+
+export const SEASONAL_CATEGORIES: CropSeason[] = [
+  'All',
+  'Kharif (खरीफ)',
+  'Rabi (रबी)',
+  'Zaid / Summer (जायद)',
+  'Cash Crop (नकदी)',
+  'Vegetables & Fruits (सब्जी/फल)',
+];
+
+// Base Master Database of Seasonal Crops across India
+export const BASE_SEASONAL_CROPS: SeasonalCropMarketItem[] = [
+  {
+    id: 'crop-wheat-sharbati',
+    cropName: 'Sharbati Wheat (गेहूं)',
+    hindiName: 'शरबती प्रीमियम गेहूं',
+    variety: 'C-306 / Sharbati Golden',
+    season: 'Rabi',
+    seasonBadge: 'Rabi (रबी)',
+    iconEmoji: '🌾',
+    mandiName: 'Khanna Grain Mandi',
+    state: 'Punjab',
+    district: 'Ludhiana',
+    currentPrice: 2840,
+    minPrice: 2650,
+    maxPrice: 2950,
+    mspPrice: 2275,
+    change24h: 3.2,
+    changeAmount: 88,
+    trend: 'increasing',
+    lastUpdated: 'Live Just Now',
+    demandLevel: 'Very High',
+    advisory: {
+      recommendation: 'HOLD',
+      headline: 'Holding Recommended (3-5 Days)',
+      reasoning: 'Flour mill bulk procurement is increasing across North India. Export demand is pushing spot rates up by ~₹80-120/qtl this week.',
+      projectedPeakDate: 'Sep 4, 2026',
+      expectedGainLoss: '+₹110 / Qtl projected',
+    },
+    history7d: [
+      { date: 'Aug 24', price: 2680, volumeTonnes: 1420, msp: 2275 },
+      { date: 'Aug 25', price: 2710, volumeTonnes: 1650, msp: 2275 },
+      { date: 'Aug 26', price: 2700, volumeTonnes: 1530, msp: 2275 },
+      { date: 'Aug 27', price: 2740, volumeTonnes: 1800, msp: 2275 },
+      { date: 'Aug 28', price: 2760, volumeTonnes: 1950, msp: 2275 },
+      { date: 'Aug 29', price: 2795, volumeTonnes: 2100, msp: 2275 },
+      { date: 'Aug 30 (Today)', price: 2840, volumeTonnes: 2350, msp: 2275 },
+      { date: 'Sep 02 (Forecast)', price: 2890, volumeTonnes: 2400, msp: 2275, projected: true },
+      { date: 'Sep 04 (Forecast)', price: 2950, volumeTonnes: 2500, msp: 2275, projected: true },
+    ],
+    history30d: [
+      { date: 'Aug 01', price: 2540, volumeTonnes: 900, msp: 2275 },
+      { date: 'Aug 06', price: 2590, volumeTonnes: 1100, msp: 2275 },
+      { date: 'Aug 12', price: 2620, volumeTonnes: 1250, msp: 2275 },
+      { date: 'Aug 18', price: 2660, volumeTonnes: 1390, msp: 2275 },
+      { date: 'Aug 24', price: 2680, volumeTonnes: 1420, msp: 2275 },
+      { date: 'Aug 30', price: 2840, volumeTonnes: 2350, msp: 2275 },
+    ],
+  },
+  {
+    id: 'crop-basmati-paddy',
+    cropName: 'Basmati Paddy (धान/चावल)',
+    hindiName: '1121 पूसा बासमती धान',
+    variety: 'Pusa 1121 Steamed',
+    season: 'Kharif',
+    seasonBadge: 'Kharif (खरीफ)',
+    iconEmoji: '🍚',
+    mandiName: 'Karnal Anaj Mandi',
+    state: 'Haryana',
+    district: 'Karnal',
+    currentPrice: 3820,
+    minPrice: 3550,
+    maxPrice: 3980,
+    mspPrice: 2300,
+    change24h: -1.8,
+    changeAmount: -70,
+    trend: 'decreasing',
+    lastUpdated: 'Live 2m ago',
+    demandLevel: 'Moderate',
+    advisory: {
+      recommendation: 'SELL_NOW',
+      headline: 'Sell Now (Favorable Spot Price)',
+      reasoning: 'Fresh monsoon harvest arrivals starting next week will create heavy supply surplus in Haryana and Punjab mandis, softening prices by 4-6%.',
+      projectedPeakDate: 'Peak is Today',
+      expectedGainLoss: '-₹150 / Qtl risk if held past 7 days',
+    },
+    history7d: [
+      { date: 'Aug 24', price: 3950, volumeTonnes: 850, msp: 2300 },
+      { date: 'Aug 25', price: 3920, volumeTonnes: 920, msp: 2300 },
+      { date: 'Aug 26', price: 3900, volumeTonnes: 980, msp: 2300 },
+      { date: 'Aug 27', price: 3880, volumeTonnes: 1100, msp: 2300 },
+      { date: 'Aug 28', price: 3860, volumeTonnes: 1250, msp: 2300 },
+      { date: 'Aug 29', price: 3850, volumeTonnes: 1300, msp: 2300 },
+      { date: 'Aug 30 (Today)', price: 3820, volumeTonnes: 1450, msp: 2300 },
+      { date: 'Sep 02 (Forecast)', price: 3740, volumeTonnes: 1700, msp: 2300, projected: true },
+      { date: 'Sep 04 (Forecast)', price: 3670, volumeTonnes: 1900, msp: 2300, projected: true },
+    ],
+    history30d: [
+      { date: 'Aug 01', price: 4050, volumeTonnes: 600, msp: 2300 },
+      { date: 'Aug 06', price: 4020, volumeTonnes: 680, msp: 2300 },
+      { date: 'Aug 12', price: 3980, volumeTonnes: 750, msp: 2300 },
+      { date: 'Aug 18', price: 3960, volumeTonnes: 810, msp: 2300 },
+      { date: 'Aug 24', price: 3950, volumeTonnes: 850, msp: 2300 },
+      { date: 'Aug 30', price: 3820, volumeTonnes: 1450, msp: 2300 },
+    ],
+  },
+  {
+    id: 'crop-yellow-mustard',
+    cropName: 'Yellow Mustard (सरसों)',
+    hindiName: 'पीली सरसों / राई',
+    variety: 'Pusa Bold / 42% Oil Content',
+    season: 'Rabi',
+    seasonBadge: 'Rabi (रबी)',
+    iconEmoji: '🌼',
+    mandiName: 'Sri Ganganagar Krishi Mandi',
+    state: 'Rajasthan',
+    district: 'Sri Ganganagar',
+    currentPrice: 5640,
+    minPrice: 5300,
+    maxPrice: 5800,
+    mspPrice: 5650,
+    change24h: 2.1,
+    changeAmount: 115,
+    trend: 'increasing',
+    lastUpdated: 'Live 1m ago',
+    demandLevel: 'Very High',
+    advisory: {
+      recommendation: 'HOLD',
+      headline: 'Hold for Festival Oil Mill Surge',
+      reasoning: 'Edible oil import tariff adjustments and festive season refining crushers are aggressively building inventory stocks.',
+      projectedPeakDate: 'Sep 8, 2026',
+      expectedGainLoss: '+₹180 / Qtl projected jump',
+    },
+    history7d: [
+      { date: 'Aug 24', price: 5380, volumeTonnes: 1100, msp: 5650 },
+      { date: 'Aug 25', price: 5420, volumeTonnes: 1200, msp: 5650 },
+      { date: 'Aug 26', price: 5460, volumeTonnes: 1180, msp: 5650 },
+      { date: 'Aug 27', price: 5500, volumeTonnes: 1350, msp: 5650 },
+      { date: 'Aug 28', price: 5530, volumeTonnes: 1420, msp: 5650 },
+      { date: 'Aug 29', price: 5580, volumeTonnes: 1510, msp: 5650 },
+      { date: 'Aug 30 (Today)', price: 5640, volumeTonnes: 1680, msp: 5650 },
+      { date: 'Sep 02 (Forecast)', price: 5720, volumeTonnes: 1750, msp: 5650, projected: true },
+      { date: 'Sep 04 (Forecast)', price: 5820, volumeTonnes: 1800, msp: 5650, projected: true },
+    ],
+    history30d: [
+      { date: 'Aug 01', price: 5150, volumeTonnes: 850, msp: 5650 },
+      { date: 'Aug 06', price: 5220, volumeTonnes: 920, msp: 5650 },
+      { date: 'Aug 12', price: 5290, volumeTonnes: 1010, msp: 5650 },
+      { date: 'Aug 18', price: 5340, volumeTonnes: 1080, msp: 5650 },
+      { date: 'Aug 24', price: 5380, volumeTonnes: 1100, msp: 5650 },
+      { date: 'Aug 30', price: 5640, volumeTonnes: 1680, msp: 5650 },
+    ],
+  },
+  {
+    id: 'crop-red-onion',
+    cropName: 'Red Onion (लाल प्याज)',
+    hindiName: 'नासिक लाल प्याज',
+    variety: 'Nashik Garva (Medium-Large)',
+    season: 'Horticulture',
+    seasonBadge: 'Horticulture (सब्जी)',
+    iconEmoji: '🧅',
+    mandiName: 'Lasalgaon Onion Mandi',
+    state: 'Maharashtra',
+    district: 'Nashik',
+    currentPrice: 2450,
+    minPrice: 1900,
+    maxPrice: 2750,
+    mspPrice: 0,
+    change24h: 5.8,
+    changeAmount: 135,
+    trend: 'increasing',
+    lastUpdated: 'Live Just Now',
+    demandLevel: 'Very High',
+    advisory: {
+      recommendation: 'SELL_NOW',
+      headline: 'High Price Spike - Ideal Selling Window',
+      reasoning: 'Prices surged by +14% over the last fortnight due to southern demand. Storing onions during humid weather risks sprouting/rot.',
+      projectedPeakDate: 'Sell 60% Stock Now',
+      expectedGainLoss: 'Lock in current ₹2,450/qtl high profit',
+    },
+    history7d: [
+      { date: 'Aug 24', price: 2120, volumeTonnes: 3200 },
+      { date: 'Aug 25', price: 2180, volumeTonnes: 3100 },
+      { date: 'Aug 26', price: 2240, volumeTonnes: 2950 },
+      { date: 'Aug 27', price: 2310, volumeTonnes: 2800 },
+      { date: 'Aug 28', price: 2350, volumeTonnes: 2900 },
+      { date: 'Aug 29', price: 2390, volumeTonnes: 2750 },
+      { date: 'Aug 30 (Today)', price: 2450, volumeTonnes: 2600 },
+      { date: 'Sep 02 (Forecast)', price: 2480, volumeTonnes: 2700, projected: true },
+      { date: 'Sep 04 (Forecast)', price: 2420, volumeTonnes: 3100, projected: true },
+    ],
+    history30d: [
+      { date: 'Aug 01', price: 1820, volumeTonnes: 3800 },
+      { date: 'Aug 06', price: 1910, volumeTonnes: 3600 },
+      { date: 'Aug 12', price: 1990, volumeTonnes: 3400 },
+      { date: 'Aug 18', price: 2060, volumeTonnes: 3300 },
+      { date: 'Aug 24', price: 2120, volumeTonnes: 3200 },
+      { date: 'Aug 30', price: 2450, volumeTonnes: 2600 },
+    ],
+  },
+  {
+    id: 'crop-cotton-bt',
+    cropName: 'Medium Staple Cotton (कपास)',
+    hindiName: 'बीटी शंकर कपास',
+    variety: 'Shankar-6 (28-29mm)',
+    season: 'Cash',
+    seasonBadge: 'Cash Crop (नकदी)',
+    iconEmoji: '🌱',
+    mandiName: 'Rajkot / Anand APMC',
+    state: 'Gujarat',
+    district: 'Anand',
+    currentPrice: 7480,
+    minPrice: 7100,
+    maxPrice: 7750,
+    mspPrice: 7122,
+    change24h: -0.6,
+    changeAmount: -45,
+    trend: 'stable',
+    lastUpdated: 'Live 5m ago',
+    demandLevel: 'High',
+    advisory: {
+      recommendation: 'WATCH_CLOSELY',
+      headline: 'Range Bound (Watch Ginning Mills Demand)',
+      reasoning: 'Cotton prices are stabilizing near ₹7,500/qtl. Keep moisture under 8% before hauling to mandi to fetch premium grade rates.',
+      projectedPeakDate: 'Sep 10, 2026',
+      expectedGainLoss: '±₹50 fluctuation expected',
+    },
+    history7d: [
+      { date: 'Aug 24', price: 7520, volumeTonnes: 820, msp: 7122 },
+      { date: 'Aug 25', price: 7500, volumeTonnes: 860, msp: 7122 },
+      { date: 'Aug 26', price: 7490, volumeTonnes: 890, msp: 7122 },
+      { date: 'Aug 27', price: 7510, volumeTonnes: 920, msp: 7122 },
+      { date: 'Aug 28', price: 7500, volumeTonnes: 900, msp: 7122 },
+      { date: 'Aug 29', price: 7490, volumeTonnes: 940, msp: 7122 },
+      { date: 'Aug 30 (Today)', price: 7480, volumeTonnes: 970, msp: 7122 },
+      { date: 'Sep 02 (Forecast)', price: 7520, volumeTonnes: 950, msp: 7122, projected: true },
+      { date: 'Sep 04 (Forecast)', price: 7550, volumeTonnes: 930, msp: 7122, projected: true },
+    ],
+    history30d: [
+      { date: 'Aug 01', price: 7380, volumeTonnes: 700, msp: 7122 },
+      { date: 'Aug 06', price: 7420, volumeTonnes: 740, msp: 7122 },
+      { date: 'Aug 12', price: 7460, volumeTonnes: 780, msp: 7122 },
+      { date: 'Aug 18', price: 7500, volumeTonnes: 810, msp: 7122 },
+      { date: 'Aug 24', price: 7520, volumeTonnes: 820, msp: 7122 },
+      { date: 'Aug 30', price: 7480, volumeTonnes: 970, msp: 7122 },
+    ],
+  },
+  {
+    id: 'crop-soybean-yellow',
+    cropName: 'Soybean Yellow (सोयाबीन)',
+    hindiName: 'पीला सोयाबीन',
+    variety: 'JS-9560 / JS-335',
+    season: 'Kharif',
+    seasonBadge: 'Kharif (खरीफ)',
+    iconEmoji: '🫘',
+    mandiName: 'Choithram Mandi Indore',
+    state: 'Madhya Pradesh',
+    district: 'Indore',
+    currentPrice: 4720,
+    minPrice: 4450,
+    maxPrice: 4890,
+    mspPrice: 4892,
+    change24h: 1.7,
+    changeAmount: 80,
+    trend: 'increasing',
+    lastUpdated: 'Live 3m ago',
+    demandLevel: 'High',
+    advisory: {
+      recommendation: 'HOLD',
+      headline: 'Hold Stock (Price Approaching MSP Benchmark)',
+      reasoning: 'Government procurement centers open shortly. Solvent extraction plants in MP are raising bid prices due to poultry feed meal export orders.',
+      projectedPeakDate: 'Sep 6, 2026',
+      expectedGainLoss: '+₹140 / Qtl projected',
+    },
+    history7d: [
+      { date: 'Aug 24', price: 4520, volumeTonnes: 1600, msp: 4892 },
+      { date: 'Aug 25', price: 4560, volumeTonnes: 1650, msp: 4892 },
+      { date: 'Aug 26', price: 4600, volumeTonnes: 1720, msp: 4892 },
+      { date: 'Aug 27', price: 4630, volumeTonnes: 1800, msp: 4892 },
+      { date: 'Aug 28', price: 4660, volumeTonnes: 1910, msp: 4892 },
+      { date: 'Aug 29', price: 4690, volumeTonnes: 1980, msp: 4892 },
+      { date: 'Aug 30 (Today)', price: 4720, volumeTonnes: 2100, msp: 4892 },
+      { date: 'Sep 02 (Forecast)', price: 4790, volumeTonnes: 2200, msp: 4892, projected: true },
+      { date: 'Sep 04 (Forecast)', price: 4860, volumeTonnes: 2250, msp: 4892, projected: true },
+    ],
+    history30d: [
+      { date: 'Aug 01', price: 4350, volumeTonnes: 1200, msp: 4892 },
+      { date: 'Aug 06', price: 4400, volumeTonnes: 1310, msp: 4892 },
+      { date: 'Aug 12', price: 4440, volumeTonnes: 1420, msp: 4892 },
+      { date: 'Aug 18', price: 4480, volumeTonnes: 1530, msp: 4892 },
+      { date: 'Aug 24', price: 4520, volumeTonnes: 1600, msp: 4892 },
+      { date: 'Aug 30', price: 4720, volumeTonnes: 2100, msp: 4892 },
+    ],
+  },
+  {
+    id: 'crop-chilli-guntur',
+    cropName: 'Red Chilli (लाल मिर्च)',
+    hindiName: 'गुंटूर सन्नम सूखी लाल मिर्च',
+    variety: 'Sannam S4 / Teja Super Dry',
+    season: 'Cash',
+    seasonBadge: 'Cash Crop (नकदी)',
+    iconEmoji: '🌶️',
+    mandiName: 'Guntur Mirchi Yard',
+    state: 'Andhra Pradesh',
+    district: 'Guntur',
+    currentPrice: 19400,
+    minPrice: 17800,
+    maxPrice: 21200,
+    mspPrice: 0,
+    change24h: 4.3,
+    changeAmount: 800,
+    trend: 'increasing',
+    lastUpdated: 'Live Just Now',
+    demandLevel: 'Very High',
+    advisory: {
+      recommendation: 'SELL_NOW',
+      headline: 'Strong Export Demand Spike (Sell 50%)',
+      reasoning: 'Spices Board export shipments to Bangladesh & SE Asia surged today. Take advantage of this ₹800/qtl jump for immediate liquidity.',
+      projectedPeakDate: 'Optimal Selling Window',
+      expectedGainLoss: 'Current high ₹19,400 / Qtl',
+    },
+    history7d: [
+      { date: 'Aug 24', price: 17600, volumeTonnes: 450 },
+      { date: 'Aug 25', price: 17900, volumeTonnes: 480 },
+      { date: 'Aug 26', price: 18200, volumeTonnes: 520 },
+      { date: 'Aug 27', price: 18450, volumeTonnes: 540 },
+      { date: 'Aug 28', price: 18700, volumeTonnes: 590 },
+      { date: 'Aug 29', price: 19050, volumeTonnes: 620 },
+      { date: 'Aug 30 (Today)', price: 19400, volumeTonnes: 680 },
+      { date: 'Sep 02 (Forecast)', price: 19700, volumeTonnes: 690, projected: true },
+      { date: 'Sep 04 (Forecast)', price: 19500, volumeTonnes: 720, projected: true },
+    ],
+    history30d: [
+      { date: 'Aug 01', price: 16500, volumeTonnes: 380 },
+      { date: 'Aug 06', price: 16800, volumeTonnes: 400 },
+      { date: 'Aug 12', price: 17100, volumeTonnes: 420 },
+      { date: 'Aug 18', price: 17400, volumeTonnes: 440 },
+      { date: 'Aug 24', price: 17600, volumeTonnes: 450 },
+      { date: 'Aug 30', price: 19400, volumeTonnes: 680 },
+    ],
+  },
+  {
+    id: 'crop-moong-dal',
+    cropName: 'Green Gram / Moong (मूंग दाल)',
+    hindiName: 'ग्रीन मूंग दाल',
+    variety: 'Shining Moong Grade-1',
+    season: 'Zaid',
+    seasonBadge: 'Zaid / Summer (जायद)',
+    iconEmoji: '🟢',
+    mandiName: 'Latur / Indore Krishi Mandi',
+    state: 'Maharashtra',
+    district: 'Latur',
+    currentPrice: 8650,
+    minPrice: 8200,
+    maxPrice: 8900,
+    mspPrice: 8558,
+    change24h: -1.2,
+    changeAmount: -105,
+    trend: 'decreasing',
+    lastUpdated: 'Live 6m ago',
+    demandLevel: 'Moderate',
+    advisory: {
+      recommendation: 'SELL_NOW',
+      headline: 'Sell Immediately Above MSP Threshold',
+      reasoning: 'Incoming pulse imports and high summer crop arrivals are putting downward pressure on spot rates. Current price is already +₹92 over MSP.',
+      projectedPeakDate: 'Sell Within 48 Hours',
+      expectedGainLoss: '-₹180/Qtl downside risk',
+    },
+    history7d: [
+      { date: 'Aug 24', price: 8890, volumeTonnes: 410, msp: 8558 },
+      { date: 'Aug 25', price: 8850, volumeTonnes: 430, msp: 8558 },
+      { date: 'Aug 26', price: 8800, volumeTonnes: 460, msp: 8558 },
+      { date: 'Aug 27', price: 8760, volumeTonnes: 480, msp: 8558 },
+      { date: 'Aug 28', price: 8720, volumeTonnes: 510, msp: 8558 },
+      { date: 'Aug 29', price: 8690, volumeTonnes: 540, msp: 8558 },
+      { date: 'Aug 30 (Today)', price: 8650, volumeTonnes: 570, msp: 8558 },
+      { date: 'Sep 02 (Forecast)', price: 8580, volumeTonnes: 610, msp: 8558, projected: true },
+      { date: 'Sep 04 (Forecast)', price: 8520, volumeTonnes: 640, msp: 8558, projected: true },
+    ],
+    history30d: [
+      { date: 'Aug 01', price: 9100, volumeTonnes: 320, msp: 8558 },
+      { date: 'Aug 06', price: 9050, volumeTonnes: 350, msp: 8558 },
+      { date: 'Aug 12', price: 8990, volumeTonnes: 380, msp: 8558 },
+      { date: 'Aug 18', price: 8940, volumeTonnes: 390, msp: 8558 },
+      { date: 'Aug 24', price: 8890, volumeTonnes: 410, msp: 8558 },
+      { date: 'Aug 30', price: 8650, volumeTonnes: 570, msp: 8558 },
+    ],
+  },
+  {
+    id: 'crop-potato-jyoti',
+    cropName: 'Table Potato (आलू)',
+    hindiName: 'कुफरी ज्योति नया आलू',
+    variety: 'Kufri Jyoti / Pukhraj',
+    season: 'Rabi',
+    seasonBadge: 'Rabi (रबी)',
+    iconEmoji: '🥔',
+    mandiName: 'Farrukhabad / Agra Mandi',
+    state: 'Uttar Pradesh',
+    district: 'Agra',
+    currentPrice: 1680,
+    minPrice: 1450,
+    maxPrice: 1850,
+    mspPrice: 0,
+    change24h: 3.7,
+    changeAmount: 60,
+    trend: 'increasing',
+    lastUpdated: 'Live 1m ago',
+    demandLevel: 'High',
+    advisory: {
+      recommendation: 'HOLD',
+      headline: 'Cold Storage Offloading in Demand',
+      reasoning: 'Festival consumption demand across metros is lifting prices. Expected to touch ₹1,800/qtl in next 10 days.',
+      projectedPeakDate: 'Sep 10, 2026',
+      expectedGainLoss: '+₹120 / Qtl potential upside',
+    },
+    history7d: [
+      { date: 'Aug 24', price: 1520, volumeTonnes: 4200 },
+      { date: 'Aug 25', price: 1550, volumeTonnes: 4350 },
+      { date: 'Aug 26', price: 1580, volumeTonnes: 4400 },
+      { date: 'Aug 27', price: 1610, volumeTonnes: 4600 },
+      { date: 'Aug 28', price: 1630, volumeTonnes: 4700 },
+      { date: 'Aug 29', price: 1650, volumeTonnes: 4850 },
+      { date: 'Aug 30 (Today)', price: 1680, volumeTonnes: 5000 },
+      { date: 'Sep 02 (Forecast)', price: 1730, volumeTonnes: 5100, projected: true },
+      { date: 'Sep 04 (Forecast)', price: 1780, volumeTonnes: 5200, projected: true },
+    ],
+    history30d: [
+      { date: 'Aug 01', price: 1380, volumeTonnes: 3600 },
+      { date: 'Aug 06', price: 1420, volumeTonnes: 3800 },
+      { date: 'Aug 12', price: 1460, volumeTonnes: 3950 },
+      { date: 'Aug 18', price: 1490, volumeTonnes: 4100 },
+      { date: 'Aug 24', price: 1520, volumeTonnes: 4200 },
+      { date: 'Aug 30', price: 1680, volumeTonnes: 5000 },
+    ],
+  },
+  {
+    id: 'crop-sugarcane',
+    cropName: 'Sugarcane (गन्ना)',
+    hindiName: 'गन्ना (Co-0238 अगेती)',
+    variety: 'Co-0238 Early High Sugar',
+    season: 'Cash',
+    seasonBadge: 'Cash Crop (नकदी)',
+    iconEmoji: '🎋',
+    mandiName: 'Muzaffarnagar / Meerut APMC',
+    state: 'Uttar Pradesh',
+    district: 'Muzaffarnagar',
+    currentPrice: 375, // Per Quintal FRP/SAP
+    minPrice: 360,
+    maxPrice: 390,
+    mspPrice: 340,
+    change24h: 0.0,
+    changeAmount: 0,
+    trend: 'stable',
+    lastUpdated: 'Live 8m ago',
+    demandLevel: 'High',
+    advisory: {
+      recommendation: 'WATCH_CLOSELY',
+      headline: 'State Advised Price (SAP) Crushing Active',
+      reasoning: 'Sugar mills crushing season calendar is locked. Deliver harvest according to gate calendar slips for timely payment dispatch.',
+      projectedPeakDate: 'Oct 15, 2026',
+      expectedGainLoss: 'Assured SAP ₹375/Qtl',
+    },
+    history7d: [
+      { date: 'Aug 24', price: 375, volumeTonnes: 8500, msp: 340 },
+      { date: 'Aug 25', price: 375, volumeTonnes: 8700, msp: 340 },
+      { date: 'Aug 26', price: 375, volumeTonnes: 8900, msp: 340 },
+      { date: 'Aug 27', price: 375, volumeTonnes: 9100, msp: 340 },
+      { date: 'Aug 28', price: 375, volumeTonnes: 9300, msp: 340 },
+      { date: 'Aug 29', price: 375, volumeTonnes: 9400, msp: 340 },
+      { date: 'Aug 30 (Today)', price: 375, volumeTonnes: 9600, msp: 340 },
+      { date: 'Sep 02 (Forecast)', price: 375, volumeTonnes: 9700, msp: 340, projected: true },
+      { date: 'Sep 04 (Forecast)', price: 375, volumeTonnes: 9800, msp: 340, projected: true },
+    ],
+    history30d: [
+      { date: 'Aug 01', price: 370, volumeTonnes: 7000, msp: 340 },
+      { date: 'Aug 06', price: 370, volumeTonnes: 7400, msp: 340 },
+      { date: 'Aug 12', price: 375, volumeTonnes: 7900, msp: 340 },
+      { date: 'Aug 18', price: 375, volumeTonnes: 8200, msp: 340 },
+      { date: 'Aug 24', price: 375, volumeTonnes: 8500, msp: 340 },
+      { date: 'Aug 30', price: 375, volumeTonnes: 9600, msp: 340 },
+    ],
+  },
+];
+
+// Helper to adapt Mandi data specifically to the farmer's active farm location
+export function getMandiCropsForLocation(location: FarmLocation): SeasonalCropMarketItem[] {
+  // Personalize Mandi name and state to match the user's location
+  return BASE_SEASONAL_CROPS.map((crop) => {
+    // If the crop is in the location's major crops, customize to nearest Mandi
+    const isPrimaryToLoc = location.majorCrops.some((mc) =>
+      crop.cropName.toLowerCase().includes(mc.toLowerCase()) ||
+      mc.toLowerCase().includes(crop.cropName.toLowerCase().split(' ')[0])
+    );
+
+    return {
+      ...crop,
+      mandiName: isPrimaryToLoc ? location.mandiBenchmark : crop.mandiName,
+      state: isPrimaryToLoc ? location.state : crop.state,
+      district: isPrimaryToLoc ? location.district : crop.district,
+    };
+  });
+}
+
+// Live Price Fluctuation Simulation Helper
+// Simulates live auction bid ticks across electronic APMC networks (e-NAM)
+export function simulatePriceTick(items: SeasonalCropMarketItem[]): {
+  updatedItems: SeasonalCropMarketItem[];
+  changedCropName: string | null;
+  changeDirection: 'up' | 'down' | null;
+  amount: number;
+} {
+  if (!items.length) {
+    return { updatedItems: items, changedCropName: null, changeDirection: null, amount: 0 };
+  }
+
+  // Pick a random crop to update
+  const index = Math.floor(Math.random() * items.length);
+  const target = items[index];
+
+  // Price shift delta (-1.5% to +2.5%)
+  const isUp = Math.random() > 0.42; // slightly more positive trend
+  const pctDelta = isUp
+    ? +(Math.random() * 1.8 + 0.3).toFixed(1)
+    : -(Math.random() * 1.5 + 0.2).toFixed(1);
+
+  const priceDelta = Math.round((target.currentPrice * pctDelta) / 100);
+  if (priceDelta === 0) {
+    return { updatedItems: items, changedCropName: null, changeDirection: null, amount: 0 };
+  }
+
+  const newPrice = Math.max(target.minPrice, Math.min(target.maxPrice * 1.05, target.currentPrice + priceDelta));
+  const newTrend = priceDelta > 0 ? 'increasing' : priceDelta < 0 ? 'decreasing' : 'stable';
+
+  const updatedHistory = [...target.history7d];
+  const todayEntry = updatedHistory.find((h) => h.date.includes('Today'));
+  if (todayEntry) {
+    todayEntry.price = newPrice;
+    todayEntry.volumeTonnes = Math.round(todayEntry.volumeTonnes + (Math.random() * 40 - 10));
+  }
+
+  const updatedItem: SeasonalCropMarketItem = {
+    ...target,
+    currentPrice: Math.round(newPrice),
+    change24h: +(target.change24h + pctDelta * 0.4).toFixed(1),
+    changeAmount: target.changeAmount + priceDelta,
+    trend: newTrend,
+    lastUpdated: 'Live Just Now',
+    history7d: updatedHistory,
+  };
+
+  const nextList = [...items];
+  nextList[index] = updatedItem;
+
+  return {
+    updatedItems: nextList,
+    changedCropName: target.cropName,
+    changeDirection: priceDelta > 0 ? 'up' : 'down',
+    amount: Math.abs(priceDelta),
+  };
+}
